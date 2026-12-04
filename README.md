@@ -19,51 +19,51 @@ Komplettes Schafkopf-Blatt (32 Karten + Rückseite) im Stil des doppelköpfigen 
   </tr>
   <tr>
     <th>Eichel</th>
-    <td><img src="output/01_eichel_sau.png" width="100" alt="Eichel Sau"></td>
-    <td><img src="output/02_eichel_koenig.png" width="100" alt="Eichel König"></td>
-    <td><img src="output/03_eichel_ober.png" width="100" alt="Eichel Ober"></td>
-    <td><img src="output/04_eichel_unter.png" width="100" alt="Eichel Unter"></td>
-    <td><img src="output/05_eichel_10.png" width="100" alt="Eichel 10"></td>
-    <td><img src="output/06_eichel_9.png" width="100" alt="Eichel 9"></td>
-    <td><img src="output/07_eichel_8.png" width="100" alt="Eichel 8"></td>
-    <td><img src="output/08_eichel_7.png" width="100" alt="Eichel 7"></td>
+    <td><img src="output/01_eichel_sau.png" width="80" height="137" alt="Eichel Sau"></td>
+    <td><img src="output/02_eichel_koenig.png" width="80" height="137" alt="Eichel König"></td>
+    <td><img src="output/03_eichel_ober.png" width="80" height="137" alt="Eichel Ober"></td>
+    <td><img src="output/04_eichel_unter.png" width="80" height="137" alt="Eichel Unter"></td>
+    <td><img src="output/05_eichel_10.png" width="80" height="137" alt="Eichel 10"></td>
+    <td><img src="output/06_eichel_9.png" width="80" height="137" alt="Eichel 9"></td>
+    <td><img src="output/07_eichel_8.png" width="80" height="137" alt="Eichel 8"></td>
+    <td><img src="output/08_eichel_7.png" width="80" height="137" alt="Eichel 7"></td>
   </tr>
   <tr>
     <th>Gras</th>
-    <td><img src="output/09_gras_sau.png" width="100" alt="Gras Sau"></td>
-    <td><img src="output/10_gras_koenig.png" width="100" alt="Gras König"></td>
-    <td><img src="output/11_gras_ober.png" width="100" alt="Gras Ober"></td>
-    <td><img src="output/12_gras_unter.png" width="100" alt="Gras Unter"></td>
-    <td><img src="output/13_gras_10.png" width="100" alt="Gras 10"></td>
-    <td><img src="output/14_gras_9.png" width="100" alt="Gras 9"></td>
-    <td><img src="output/15_gras_8.png" width="100" alt="Gras 8"></td>
-    <td><img src="output/16_gras_7.png" width="100" alt="Gras 7"></td>
+    <td><img src="output/09_gras_sau.png" width="80" height="137" alt="Gras Sau"></td>
+    <td><img src="output/10_gras_koenig.png" width="80" height="137" alt="Gras König"></td>
+    <td><img src="output/11_gras_ober.png" width="80" height="137" alt="Gras Ober"></td>
+    <td><img src="output/12_gras_unter.png" width="80" height="137" alt="Gras Unter"></td>
+    <td><img src="output/13_gras_10.png" width="80" height="137" alt="Gras 10"></td>
+    <td><img src="output/14_gras_9.png" width="80" height="137" alt="Gras 9"></td>
+    <td><img src="output/15_gras_8.png" width="80" height="137" alt="Gras 8"></td>
+    <td><img src="output/16_gras_7.png" width="80" height="137" alt="Gras 7"></td>
   </tr>
   <tr>
     <th>Herz</th>
-    <td><img src="output/17_herz_sau.png" width="100" alt="Herz Sau"></td>
-    <td><img src="output/18_herz_koenig.png" width="100" alt="Herz König"></td>
-    <td><img src="output/19_herz_ober.png" width="100" alt="Herz Ober"></td>
-    <td><img src="output/20_herz_unter.png" width="100" alt="Herz Unter"></td>
-    <td><img src="output/21_herz_10.png" width="100" alt="Herz 10"></td>
-    <td><img src="output/22_herz_9.png" width="100" alt="Herz 9"></td>
-    <td><img src="output/23_herz_8.png" width="100" alt="Herz 8"></td>
-    <td><img src="output/24_herz_7.png" width="100" alt="Herz 7"></td>
+    <td><img src="output/17_herz_sau.png" width="80" height="137" alt="Herz Sau"></td>
+    <td><img src="output/18_herz_koenig.png" width="80" height="137" alt="Herz König"></td>
+    <td><img src="output/19_herz_ober.png" width="80" height="137" alt="Herz Ober"></td>
+    <td><img src="output/20_herz_unter.png" width="80" height="137" alt="Herz Unter"></td>
+    <td><img src="output/21_herz_10.png" width="80" height="137" alt="Herz 10"></td>
+    <td><img src="output/22_herz_9.png" width="80" height="137" alt="Herz 9"></td>
+    <td><img src="output/23_herz_8.png" width="80" height="137" alt="Herz 8"></td>
+    <td><img src="output/24_herz_7.png" width="80" height="137" alt="Herz 7"></td>
   </tr>
   <tr>
     <th>Schellen</th>
-    <td><img src="output/25_schellen_sau.png" width="100" alt="Schellen Sau"></td>
-    <td><img src="output/26_schellen_koenig.png" width="100" alt="Schellen König"></td>
-    <td><img src="output/27_schellen_ober.png" width="100" alt="Schellen Ober"></td>
-    <td><img src="output/28_schellen_unter.png" width="100" alt="Schellen Unter"></td>
-    <td><img src="output/29_schellen_10.png" width="100" alt="Schellen 10"></td>
-    <td><img src="output/30_schellen_9.png" width="100" alt="Schellen 9"></td>
-    <td><img src="output/31_schellen_8.png" width="100" alt="Schellen 8"></td>
-    <td><img src="output/32_schellen_7.png" width="100" alt="Schellen 7"></td>
+    <td><img src="output/25_schellen_sau.png" width="80" height="137" alt="Schellen Sau"></td>
+    <td><img src="output/26_schellen_koenig.png" width="80" height="137" alt="Schellen König"></td>
+    <td><img src="output/27_schellen_ober.png" width="80" height="137" alt="Schellen Ober"></td>
+    <td><img src="output/28_schellen_unter.png" width="80" height="137" alt="Schellen Unter"></td>
+    <td><img src="output/29_schellen_10.png" width="80" height="137" alt="Schellen 10"></td>
+    <td><img src="output/30_schellen_9.png" width="80" height="137" alt="Schellen 9"></td>
+    <td><img src="output/31_schellen_8.png" width="80" height="137" alt="Schellen 8"></td>
+    <td><img src="output/32_schellen_7.png" width="80" height="137" alt="Schellen 7"></td>
   </tr>
 </table>
 
-<p><img src="output/33_rueckseite.png" width="100" alt="Rückseite"><br>Rückseite</p>
+<p><img src="output/33_rueckseite.png" width="80" height="137" alt="Rückseite"><br>Rückseite</p>
 
 Die Bilder in `output/` sind die Druckdaten (56 × 100 mm + 3 mm Beschnitt, 300 dpi), erzeugt über „Alle 33 Dateien als PNG (ZIP)“ in `index.html`.
 
