@@ -1,0 +1,19 @@
+/* Schafkopf-Karten – Darstellung */
+.skk-karte {
+  --skk-breite: 140px;
+  display: inline-block;
+  width: var(--skk-breite);
+  aspect-ratio: 56 / 100;
+  border-radius: 6% / 3.4%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .25), 0 4px 12px rgba(0, 0, 0, .18);
+  overflow: hidden;
+  vertical-align: top;
+  user-select: none;
+}
+.skk-karte svg { display: block; width: 100%; height: 100%; }
+.skk-karte .skk-zahl {
+  font-family: "Times New Roman", "Liberation Serif", "Nimbus Roman", Georgia, serif;
+  font-weight: 700;
+  fill: #1c1a19;
+}

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schafkopf-Blatt</title>
+<link rel="stylesheet" href="schafkopf-karten.css">
+<style>
+  body { margin: 0; padding: 24px 16px; background: #a3122a; font-family: system-ui, sans-serif; color: #fff; }
+  h1 { margin: 0 0 12px; font-weight: 600; }
+  .steuerung { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
+  .reihe { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 18px; }
+  .skk-karte { --skk-breite: var(--groesse, 130px); cursor: pointer; transition: transform .15s; }
+  .skk-karte:hover { transform: translateY(-4px); }
+  .druck { background: rgba(0,0,0,.18); border-radius: 10px; padding: 14px 16px; margin-bottom: 22px; max-width: 920px; }
+  .druck h2 { margin: 0 0 6px; font-size: 18px; font-weight: 600; }
+  .druck p { margin: 0 0 12px; opacity: .85; font-size: 14px; }
+  .druck .felder { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; margin-bottom: 12px; }
+  .druck label { display: flex; flex-direction: column; font-size: 13px; gap: 4px; }
+  .druck input { width: 74px; padding: 5px 6px; border-radius: 6px; border: 0; font: inherit; color: #222; }
+  .druck button { padding: 8px 14px; border-radius: 8px; border: 0; font: inherit; font-weight: 600; cursor: pointer; background: #fff; color: #a3122a; }
+  .druck button:disabled { opacity: .6; cursor: wait; }
+  .druck .info { font-size: 13px; opacity: .9; margin-top: 10px; }
+</style>
+</head>
+<body>
+<h1>Schafkopf-Blatt</h1>
+<div class="steuerung">
+  <label>Größe <input id="groesse" type="range" min="70" max="320" value="130"></label>
+  <span>Klick auf eine Karte dreht sie um.</span>
+</div>
+<section class="druck">
+  <h2>Druckdaten exportieren</h2>
+  <p>Nach den Layoutvorgaben von meinspiel.de: Beschnitt rundherum, Inhalte nur im Gestaltbaren Bereich (Spielkartenrand frei), keine Schnittmarken, kein Kartenumriss, Rand und Beschnitt weiß.</p>
+  <div class="felder">
+    <label>Kartenbreite (mm)<input id="d-breite" type="number" value="56" min="30" step="0.5"></label>
+    <label>Kartenhöhe (mm)<input id="d-hoehe" type="number" value="100" min="30" step="0.5"></label>
+    <label>Beschnitt (mm)<input id="d-beschnitt" type="number" value="3" min="0" step="0.5"></label>
+    <label>Spielkartenrand (mm)<input id="d-rand" type="number" value="4" min="0" step="0.5"></label>
+    <label>Auflösung (dpi)<input id="d-dpi" type="number" value="300" min="72" step="50"></label>
+  </div>
+  <button id="d-zip">Alle 33 Dateien als PNG (ZIP)</button>
+  <button id="d-pdf">Druckansicht / PDF</button>
+  <div class="info" id="d-info"></div>
+</section>
+<div id="blatt"></div>
+<script src="schafkopf-karten.js"></script>
+<script>
+  const ziel = document.getElementById('blatt');
+  for (const farbe of SchafkopfKarten.FARBEN) {
+    const reihe = document.createElement('div');
+    reihe.className = 'reihe';
+    for (const wert of SchafkopfKarten.WERTE) {
+      const k = document.createElement('schafkopf-karte');
+      k.setAttribute('farbe', farbe);
+      k.setAttribute('wert', wert);
+      k.addEventListener('click', () => k.toggleAttribute('verdeckt'));
+      reihe.append(k);
+    }
+    ziel.append(reihe);
+  }
+  const back = document.createElement('schafkopf-karte');
+  back.setAttribute('verdeckt', '');
+  ziel.append(back);
+  const wert = id => parseFloat(document.getElementById(id).value);
+  const vorgaben = () => ({ breite: wert('d-breite'), hoehe: wert('d-hoehe'), beschnitt: wert('d-beschnitt'), rand: wert('d-rand'), dpi: wert('d-dpi') });
+  const info = document.getElementById('d-info');
+  function zeigeMasse() {
+    const m = SchafkopfKarten.druckMasse(vorgaben());
+    info.textContent = `Dateimaß ${m.dateiBreite} × ${m.dateiHoehe} mm = ${m.pxBreite} × ${m.pxHoehe} px · Gestaltbarer Bereich ${m.breite - 2 * m.rand} × ${m.hoehe - 2 * m.rand} mm`;
+  }
+  document.querySelectorAll('.druck input').forEach(i => i.addEventListener('input', zeigeMasse));
+  zeigeMasse();
+  document.getElementById('d-zip').addEventListener('click', async e => {
+    const knopf = e.currentTarget;
+    knopf.disabled = true;
+    try {
+      const blob = await SchafkopfKarten.druckZIP(vorgaben(), (i, n) => { info.textContent = `Erzeuge Karte ${i} von ${n} …`; });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `schafkopf-druckdaten-${wert('d-breite')}x${wert('d-hoehe')}mm.zip`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+      zeigeMasse();
+    } catch (err) {
+      info.textContent = 'Fehler beim Export: ' + err.message;
+    } finally {
+      knopf.disabled = false;
+    }
+  });
+  document.getElementById('d-pdf').addEventListener('click', () => SchafkopfKarten.druckAnsicht(vorgaben()));
+  document.getElementById('groesse').addEventListener('input', e =>
+    document.documentElement.style.setProperty('--groesse', e.target.value + 'px'));
+</script>
+</body>
+</html>
